@@ -100,6 +100,19 @@ export const FrontDeskPortal: React.FC<FrontDeskPortalProps> = ({
     return grouped;
   },[tickets]);
 
+  const directoryNotes = useMemo(() => {
+    const notes = new Map<string, RepairTicket>();
+    for (const ticket of tickets) {
+      if (!ticket.problem_description?.trim()) continue;
+      if (filterMode === 'date' && businessDate(ticket.created_at) !== directoryDate) continue;
+      const previous = notes.get(ticket.customer_id);
+      if (!previous || new Date(ticket.created_at).getTime() > new Date(previous.created_at).getTime()) {
+        notes.set(ticket.customer_id, ticket);
+      }
+    }
+    return notes;
+  }, [tickets, filterMode, directoryDate]);
+
   // Filtered customer list for search and directory
   const filteredCustomers = useMemo(() => {
     let list = customers;
@@ -323,6 +336,7 @@ export const FrontDeskPortal: React.FC<FrontDeskPortalProps> = ({
                 {visibleCustomers.map(customer => {
                   const isSelected = selectedCustomerId === customer.id;
                   const custActiveTickets = activeTicketsByCustomer.get(customer.id) || [];
+                  const note = directoryNotes.get(customer.id);
 
                   return (
                     <button
@@ -357,6 +371,12 @@ export const FrontDeskPortal: React.FC<FrontDeskPortalProps> = ({
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                               {custActiveTickets.length} Active Device in Shop ({custActiveTickets[0].device})
                             </span>
+                          </div>
+                        )}
+                        {note && (
+                          <div className="mt-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 px-2.5 py-2 text-xs text-slate-700 dark:text-slate-200">
+                            <p className="font-bold text-amber-800 dark:text-amber-300 truncate">Repair note · {note.device}</p>
+                            <p className="mt-0.5 line-clamp-3 whitespace-pre-wrap break-words">{note.problem_description}</p>
                           </div>
                         )}
                       </div>

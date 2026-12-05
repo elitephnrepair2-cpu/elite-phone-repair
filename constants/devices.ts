@@ -1,4 +1,19 @@
 export const DEVICE_CATALOG: Record<string, string[]> = {
+  "PlayStation": [
+    "PS5 (Original Disc Edition)",
+    "PS5 (Original Digital Edition)",
+    "PS5 Slim (Disc Edition)",
+    "PS5 Slim (Digital Edition)",
+    "PS5 Pro",
+    "PS4", "PS4 Slim", "PS4 Pro"
+  ],
+  "Xbox": [
+    "Series X (Disc Edition)",
+    "Series X (All-Digital Edition)",
+    "Series S (512GB)",
+    "Series S (1TB)",
+    "One", "One S", "One S All-Digital Edition", "One X"
+  ],
   "Apple": [
     "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17 Plus", "iPhone 17", "iPhone 17 Air", "iPhone 17E",
     "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16",

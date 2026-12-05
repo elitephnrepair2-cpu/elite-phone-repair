@@ -1,17 +1,21 @@
 import React,{useState} from 'react';
+import {kioskPairExpired} from '../services/kioskPairExpiry';
 import {getKioskPair,pairKiosk,startKiosk,forgetKiosk} from '../services/kioskDeviceService';
 export default function KioskSetupDialog({location,onClose}:{location:string;onClose:()=>void}){
- const [pair]=useState(()=>getKioskPair(location));
+ const [savedPair,setPair]=useState(()=>getKioskPair(location));
+ const expired=kioskPairExpired(savedPair);
+ const pair=expired?null:savedPair;
  const [pin,setPin]=useState('');const [confirm,setConfirm]=useState('');
  const [busy,setBusy]=useState(false);const [error,setError]=useState('');
  return <div className="fixed inset-0 z-50 bg-slate-950/80 p-4 grid place-items-center" role="dialog" aria-modal="true" aria-labelledby="kiosk-setup-title">
   <form className="max-w-md w-full bg-white rounded-3xl p-6 space-y-4 text-slate-900" autoComplete="off" onSubmit={async e=>{
    e.preventDefault();if(busy)return;setError('');
    if(!pair && (!/^\d{6}$/.test(pin)||pin!==confirm)){setError('Enter matching six-digit PINs.');return;}
-   setBusy(true);try{const configured=pair || await pairKiosk(location,pin);setPin('');setConfirm('');await startKiosk(configured);}catch(e){setError(e instanceof Error?e.message:'Could not start check-in.');setBusy(false);}
+   setBusy(true);try{const configured=pair || await pairKiosk(location,pin);setPair(configured);setPin('');setConfirm('');await startKiosk(configured);}catch(e){setError(e instanceof Error?e.message:'Could not start check-in.');setBusy(false);}
   }}>
    <h2 id="kiosk-setup-title" className="text-2xl font-bold">Customer check-in · {location}</h2>
    <p>Staff information will be locked before you hand the iPad to a customer.</p>
+   {expired && <p role="status" className="text-amber-800">This iPad’s pairing expired. Choose a new return PIN below to pair it again. An administrator must be signed in.</p>}
    {!pair && <>
     <p className="text-sm text-slate-600">Pair this iPad for 30 days. Choose a private six-digit PIN to return to your dashboard. Your staff password remains available if you forget it.</p>
     <label className="block">Create return PIN<input aria-label="Create return PIN" type="password" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} value={pin} onChange={e=>setPin(e.target.value)} autoComplete="new-password" className="block w-full rounded-xl border p-3 mt-1" required/></label>
