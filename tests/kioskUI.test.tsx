@@ -51,8 +51,25 @@ it.each([['PlayStation','PS5 Slim (Digital Edition)'],['Xbox','Series X (Disc Ed
  fireEvent.change(screen.getByLabelText(/Device Brand/),{target:{value:brand}});
  fireEvent.change(screen.getByLabelText(/Device Model/),{target:{value:model}});
  fireEvent.change(screen.getByLabelText(/How did you hear/),{target:{value:'Google'}});
- fireEvent.change(screen.getByLabelText(/What type of repair/),{target:{value:'Other'}});
+ fireEvent.change(screen.getByLabelText(/What type of repair/),{target:{value:'HDMI Repair'}});
  fireEvent.click(screen.getByRole('button',{name:'Submit Ticket'}));
  await screen.findByText('Thank You!');
- expect(mocks.submitKiosk).toHaveBeenCalledWith(pair,expect.objectContaining({deviceBrand:brand,deviceModel:model,device:`${brand} ${model}`}));
+ expect(mocks.submitKiosk).toHaveBeenCalledWith(pair,expect.objectContaining({deviceBrand:brand,deviceModel:model,device:`${brand} ${model}`,repairCategory:'HDMI Repair'}));
+});
+it('narrows console repairs and clears the selection when switching device brands',()=>{
+ render(<PairedKiosk location="Houston"/>);
+ const brand=screen.getByLabelText(/Device Brand/);
+ const repair=screen.getByLabelText(/What type of repair/) as HTMLSelectElement;
+ fireEvent.change(brand,{target:{value:'PlayStation'}});
+ fireEvent.change(screen.getByLabelText(/Device Model/),{target:{value:'PS5 Slim (Disc Edition)'}});
+ expect(Array.from(repair.options).map(option=>option.value)).toEqual(['','HDMI Repair','Cleaning','Other']);
+ fireEvent.change(repair,{target:{value:'HDMI Repair'}});
+ fireEvent.change(brand,{target:{value:'Apple'}});
+ expect(repair.value).toBe('');
+ expect(Array.from(repair.options).map(option=>option.value)).toContain('Screen');
+ expect(Array.from(repair.options).map(option=>option.value)).not.toContain('HDMI Repair');
+ fireEvent.change(repair,{target:{value:'Screen'}});
+ fireEvent.change(brand,{target:{value:'Xbox'}});
+ expect(repair.value).toBe('');
+ expect(Array.from(repair.options).map(option=>option.value)).toEqual(['','HDMI Repair','Cleaning','Other']);
 });

@@ -37,6 +37,8 @@ const KioskView: React.FC<KioskViewProps> = ({ onCheckIn, onExitKiosk, kioskPass
   const [deviceModel, setDeviceModel] = useState('');
   const [otherDevice, setOtherDevice] = useState('');
   const [repairCategory, setRepairCategory] = useState('');
+  const isConsole = deviceBrand === 'PlayStation' || deviceBrand === 'Xbox';
+  const repairOptions = isConsole ? ['HDMI Repair', 'Cleaning', 'Other'] : REPAIR_CATEGORIES;
 
   const [problemDescription, setProblemDescription] = useState('');
   const [heardFrom, setHeardFrom] = useState('');
@@ -201,6 +203,7 @@ const KioskView: React.FC<KioskViewProps> = ({ onCheckIn, onExitKiosk, kioskPass
                 onChange={(e) => {
                   setDeviceBrand(e.target.value);
                   setDeviceModel(''); // Reset model when brand changes
+                  setRepairCategory('');
                 }}
                 className="w-full px-4 py-3 bg-slate-50 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-lg appearance-none"
                 required
@@ -274,7 +277,7 @@ const KioskView: React.FC<KioskViewProps> = ({ onCheckIn, onExitKiosk, kioskPass
               required
             >
               <option value="">Select option</option>
-              {REPAIR_CATEGORIES.map(category => (
+              {repairOptions.map(category => (
                 <option key={category} value={category}>{category}</option>
               ))}
             </select>
@@ -287,7 +290,7 @@ const KioskView: React.FC<KioskViewProps> = ({ onCheckIn, onExitKiosk, kioskPass
               value={problemDescription}
               onChange={(e) => setProblemDescription(e.target.value)}
               className="w-full px-4 py-3 bg-slate-50 text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 text-lg"
-              placeholder="e.g., The screen is completely shattered and the battery dies really fast..."
+              placeholder={isConsole ? 'e.g., No picture on the TV, damaged HDMI port, or the console needs cleaning...' : 'e.g., The screen is completely shattered and the battery dies really fast...'}
               rows={3}
             ></textarea>
           </div>
