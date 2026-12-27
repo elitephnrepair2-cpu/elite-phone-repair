@@ -210,8 +210,8 @@ const TicketView: React.FC<TicketViewProps> = ({
         <div className="flex justify-between items-start pb-6 border-b-2 border-dashed">
           <div>
             <h3 className="text-2xl font-bold text-slate-900">{shopSettings.businessName}</h3>
-            <p className="text-slate-500">{shopSettings.address}</p>
-            <p className="text-slate-500">{shopSettings.phone}</p>
+            <p className="text-slate-500">6213 Lyons Avenue, Houston, Texas 77020</p>
+            <p className="text-slate-500">713-471-6760</p>
           </div>
           <div className="text-right">
             <p className="font-mono text-lg text-slate-600">Ticket #{ticket.id.substring(0, 8)}</p>
