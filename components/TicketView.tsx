@@ -205,7 +205,7 @@ const TicketView: React.FC<TicketViewProps> = ({
         </div>
       </div>
 
-      {!isKioskFlow && <div key={ticket.id}><TechnicianNotes ticketId={ticket.id} staffName={staffName} /></div>}
+
       <div id="ticket-content" className="bg-white p-8 rounded-2xl shadow-lg border-2 border-slate-200">
         <div className="flex justify-between items-start pb-6 border-b-2 border-dashed">
           <div>
@@ -240,7 +240,7 @@ const TicketView: React.FC<TicketViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-6 print:block">
           <div>
             <h4 className="text-lg font-bold text-slate-800 mb-2">Reported Issue</h4>
             <div className="text-slate-700 bg-slate-50 p-4 rounded-lg border min-h-[100px] flex flex-col justify-start">
@@ -254,7 +254,7 @@ const TicketView: React.FC<TicketViewProps> = ({
             </div>
           </div>
 
-          <div>
+          <div className="print:hidden">
             <h4 className="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
@@ -271,6 +271,8 @@ const TicketView: React.FC<TicketViewProps> = ({
             </div>
           </div>
         </div>
+
+      {!isKioskFlow && <div key={ticket.id}><TechnicianNotes ticketId={ticket.id} staffName={staffName} price={ticket.price} /></div>}
 
         {(ticket.price !== undefined || ticket.payment_method) && (
           <div className="mt-6">
