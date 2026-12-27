@@ -659,6 +659,7 @@ const StaffWorkspace: React.FC<{ activeStaff: StaffUser; onSignOut: () => void }
         /> : null;
       case 'view_ticket':
         return activeTicket ? <TicketView
+          staffName={activeStaff.name}
           ticket={activeTicket}
           shopSettings={settings}
           onClose={() => setView('dashboard')}

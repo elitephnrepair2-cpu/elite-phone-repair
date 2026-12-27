@@ -1,9 +1,11 @@
+import TechnicianNotes from './TechnicianNotes';
 
 import React, { useState } from 'react';
 import type { FullRepairTicket, ShopSettings } from '../types';
 import { supabase } from '../supabaseClient';
 
 interface TicketViewProps {
+  staffName: string;
   ticket: FullRepairTicket;
   shopSettings: ShopSettings;
   onClose: () => void;
@@ -15,6 +17,7 @@ interface TicketViewProps {
 }
 
 const TicketView: React.FC<TicketViewProps> = ({
+  staffName,
   ticket,
   shopSettings,
   onClose,
@@ -202,6 +205,7 @@ const TicketView: React.FC<TicketViewProps> = ({
         </div>
       </div>
 
+      {!isKioskFlow && <div key={ticket.id}><TechnicianNotes ticketId={ticket.id} staffName={staffName} /></div>}
       <div id="ticket-content" className="bg-white p-8 rounded-2xl shadow-lg border-2 border-slate-200">
         <div className="flex justify-between items-start pb-6 border-b-2 border-dashed">
           <div>

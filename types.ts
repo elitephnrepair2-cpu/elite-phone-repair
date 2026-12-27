@@ -76,6 +76,12 @@ export type Database = {
         }
         Relationships: []
       }
+      technician_notes: {
+        Row: { id: string; ticket_id: string; author_id: string; author_name: string; body: string; created_at: string }
+        Insert: { ticket_id: string; author_name: string; body: string }
+        Update: never
+        Relationships: []
+      }
       tickets: {
         Row: {
           created_at: string
